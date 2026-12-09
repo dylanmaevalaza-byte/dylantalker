@@ -1,84 +1,490 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mg">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a3d">
-<title>DYLAN TALKER V8</title>
+<title>DYLAN TALKER V8.1</title>
 <style>
-:root{--navy:#071a3d;--blue:#1677ff;--cyan:#31c5ff;--bg:#f3f7ff;--ink:#14213d;--muted:#66738b;--line:#e2eaf7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
-header{background:linear-gradient(120deg,#061638,#0b3b86);color:white;padding:22px 18px 28px}
-.wrap{max-width:920px;margin:auto} .brand{font-size:22px;font-weight:850;letter-spacing:1px}.tag{color:#c7ddff;font-size:13px;margin-top:4px}
-main{max-width:920px;margin:-14px auto 40px;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 8px 26px #0c2b5c0b}
-h2{margin:0 0 14px;font-size:19px}p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px 13px;border:1px solid #d7e1f0;border-radius:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:11px;background:var(--blue);color:white;font-weight:750;padding:12px 16px;font-size:14px;cursor:pointer}button.secondary{background:#eaf2ff;color:#1255b5}button.danger{background:#fff0f0;color:#b42318}button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.status{padding:10px 12px;border-radius:10px;background:#edf5ff;color:#164d91;font-size:13px;margin-top:12px;white-space:pre-wrap}.status.error{background:#fff0f0;color:#a12a2a}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.nav button{background:#e7efff;color:#164b9a}.nav button.active{background:#125ee6;color:white}.post{border-top:1px solid var(--line);padding:14px 0}.post:first-child{border-top:0}.pill{display:inline-block;border-radius:99px;background:#eaf2ff;color:#1459b5;padding:5px 9px;font-size:12px;font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
-.providers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.provider{border-radius:13px;padding:12px 15px;min-width:95px;color:white;display:flex;flex-direction:column;line-height:1.1}.provider span{font-size:12px}.provider.orange{background:#f58220}.provider.airtel{background:#e31b36}.provider.mvola{background:#168447}.chatbox{height:230px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#f8fbff}.bubble{padding:8px 11px;background:#eaf2ff;border-radius:12px;max-width:85%;width:max-content;margin:7px 0}.bubble.mine{margin-left:auto;background:#d8f5e6}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+:root{--navy:#071a3d;--blue:#1677ff;--cyan:#31c5ff;--bg:#f2f6ff;--ink:#14213d;--muted:#66738b;--line:#e2eaf7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#061638,#0b3b86);color:white;padding:20px}
+.wrap{max-width:1000px;margin:auto}
+.brand{font-size:24px;font-weight:800}
+.brand span{color:var(--cyan)}
+header p{color:#d7e5ff}
+main{max-width:1000px;margin:20px auto;padding:0 12px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #0c2b5c0b}
+h2{margin-top:0}
+h3{margin-bottom:8px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #d7e1f0;border-radius:10px;font:inherit;background:white}
+textarea{min-height:85px}
+button{border:0;border-radius:10px;padding:12px 16px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:#eaf2ff;color:#1255b5}
+button.danger{background:#c83232}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:13px}
+.status{padding:10px 12px;border-radius:10px;background:#edf5ff;margin:12px 0;font-size:13px}
+.error{background:#fff0f0;color:#a12a2a}
+.success{background:#eafff0;color:#17643b}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.nav button{background:#e7efff;color:#164b9b}
+.nav button.active{background:#125ee6;color:white}
+.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf2ff;color:#1555a5;font-size:12px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">DYLAN TALKER <span style="color:#42c8ff">V8</span></div><div class="tag">Mifandray • Mizara • Mianatra • Miasa</div></div></header>
+<header>
+<div class="wrap">
+<div class="brand">DYLAN TALKER <span>V8.1</span></div>
+<p>Asa en ligne • Wallet • Publication • Admin</p>
+</div>
+</header>
+
 <main>
 <section id="authPanel" class="panel">
-<h2>Midira ao amin'ny DYLAN TALKER</h2>
+<h2> Tongasoa eto amin'ny DYLAN TALKER </h2>
 <p class="muted">Mamoròna kaonty na midira amin'ny kaontinao.</p>
-<div class="grid">
- <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="anarana@email.com"></div>
- <div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Farafahakeliny 6 caractères"></div>
+<label>Email</label>
+<input id="email" type="email" placeholder="anarana@email.com">
+<label>Mot de passe</label>
+<input id="password" type="password" placeholder="6 caractères farafahakeliny">
+<div class="actions">
+<button id="registerBtn">Hamorona kaonty</button>
+<button id="loginBtn" class="secondary">Hiditra</button>
+<button id="googleBtn" class="secondary">Tohizo amin'ny Google</button>
 </div>
-<div class="actions"><button id="registerBtn">Hamorona kaonty</button><button id="loginBtn" class="secondary">Hiditra</button><button id="googleBtn" class="secondary">Tohizo amin'ny Google</button></div>
 <div id="authStatus" class="status">Vonona. Mila connexion Internet.</div>
 </section>
 
 <section id="appPanel" class="hidden">
 <div class="panel">
- <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
-  <div><span class="pill">Tafiditra</span><h2 id="welcome" style="margin:9px 0 3px">Tongasoa!</h2><div id="userEmail" class="muted"></div></div>
-  <button id="logoutBtn" class="danger">Hivoaka</button>
- </div>
- <div id="appStatus" class="status">Mifandray amin'ny Firebase.</div>
+<div class="grid">
+<div><span class="badge">Tafiditra</span><h2 id="welcome">Tongasoa!</h2><p id="userEmail" class="muted"></p></div>
+<div><h3>Fidirana</h3><h2 id="accessStatus">Mbola tsy voamarina</h2></div>
+<div><h3>Valisoa</h3><h2 id="balance">0 Ar</h2></div>
 </div>
- <div class="nav">
-  <button class="active" data-tab="profile">Profil</button><button data-tab="feed">Publication</button><button data-tab="work">Asa en ligne</button><button data-tab="wallet">Wallet</button><button data-tab="messages">Messages</button><button data-tab="settings">Paramètres</button>
- </div>
- <section id="profileTab" class="panel"><h2>Profil-ko</h2><label for="displayName">Anarana aseho</label><input id="displayName" maxlength="50" placeholder="Ny anaranao"><label for="bioText">Momba ahy</label><textarea id="bioText" maxlength="250" placeholder="Lazao fohy ny momba anao"></textarea><div class="actions"><button id="saveProfileBtn">Tehirizo ny profil</button></div><p class="muted">Ny profil dia tehirizina ao amin'ny Firestore.</p></section>
- <section id="feedTab" class="panel hidden"><h2>Publication & vidéos</h2><label for="postText">Soraty ny publication na rohy vidéo</label><textarea id="postText" placeholder="Inona no vaovao? Apetaho eto koa ny lien vidéo raha misy"></textarea><div class="actions"><button id="publishBtn">Hamoaka</button></div><div id="postsList"><p class="muted">Mitady publication...</p></div></section>
- <section id="workTab" class="panel hidden"><h2>Asa en ligne / Tâches</h2><p class="muted">Afaka mijery asa, manaraka kaonty, manao like ary commentaire ianao. Ny fanamarinana sy ny valisoa dia tsy maintsy tantanin'ny admin; tsy midika ho vola azo avy hatrany ny fanaovana tâche.</p><div id="tasksList"><p class="muted">Mitady tâches...</p></div><hr><h3>Hamorona tâche</h3><label for="taskTitle">Lohatenin'ny tâche</label><input id="taskTitle" placeholder="Ohatra: Jereo ity vidéo ity"><label for="taskUrl">Rohy (URL)</label><input id="taskUrl" type="url" placeholder="https://..."><label for="taskType">Karazana</label><select id="taskType"><option value="follow">Follow olona</option><option value="like">Like vidéo</option><option value="comment">Commentaire</option><option value="view">Mijery vidéo</option></select><div class="actions"><button id="createTaskBtn">Hamorona tâche</button></div></section>
- <section id="walletTab" class="panel hidden"><h2>Wallet</h2><p class="muted">Safidio ny opérateur hanaovana fangatahana dépôt na retrait.</p><div class="providers"><div class="provider orange"><b>ORANGE</b><span>Money</span></div><div class="provider airtel"><b>airtel</b><span>money</span></div><div class="provider mvola"><b>MVola</b><span>Mobile Money</span></div></div><label for="walletAction">Karazana opération</label><select id="walletAction"><option value="deposit">Dépôt</option><option value="withdraw">Retrait</option></select><label for="walletProvider">Opérateur</label><select id="walletProvider"><option>Orange Money</option><option>Airtel Money</option><option>MVola</option></select><label for="walletAmount">Montant (Ar)</label><input id="walletAmount" type="number" min="100" placeholder="Ohatra: 5000"><label for="walletPhone">Numéro téléphone</label><input id="walletPhone" inputmode="tel" placeholder="03X XX XXX XX"><div class="actions"><button id="walletRequestBtn">Handefa fangatahana</button></div><div class="status">Fampitandremana: mbola tsy mifandray amin'ny API ofisialin'ny opérateur ny V8. Fangatahana fotsiny no voatahiry; tsy misy vola tena afindra ary aza ampidirina eto ny PIN/OTP.</div><div id="walletHistory"></div></section>
- <section id="messagesTab" class="panel hidden"><h2>Messagerie</h2><label for="chatEmail">Email an'ilay olona hiresahana</label><input id="chatEmail" type="email" placeholder="namana@email.com"><div class="actions"><button id="openChatBtn">Sokafy ny resaka</button></div><div id="chatWith" class="muted">Mbola tsy misy resaka voafidy.</div><div id="chatMessages" class="chatbox"></div><label for="chatText">Hafatra</label><textarea id="chatText" placeholder="Soraty ny hafatra..."></textarea><div class="actions"><button id="sendMessageBtn">Alefa</button></div></section>
- <section id="settingsTab" class="panel hidden"><h2>Paramètres</h2><label for="languageSelect">Fiteny</label><select id="languageSelect"><option value="mg">Malagasy</option><option value="fr">Français</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="sw">Kiswahili</option></select><label><input id="notifyToggle" type="checkbox" style="width:auto"> Mahazo notifications (fanomanana)</label><p class="muted">Ny fanovana fiteny sy notification dia mbola fototra; ampiana tsikelikely ny fandikana ny pejy rehetra.</p><button id="saveSettingsBtn">Tehirizo paramètres</button></section>
+<button id="logoutBtn" class="danger">Hivoaka</button>
+<div id="appStatus" class="status">Tongasoa eto!</div>
+</div>
+
+<div class="nav" id="navigation">
+<button class="active" data-tab="home">Accueil</button>
+<button data-tab="payment">Fidirana $5</button>
+<button data-tab="profile">Profil</button>
+<button data-tab="tasks">Asa en ligne</button>
+<button data-tab="wallet">Wallet</button>
+<button data-tab="admin" id="adminNav" class="hidden">Admin</button>
+</div>
+
+<section id="homeTab" class="panel">
+<h2>Accueil</h2>
+<p>Salama! Tongasoa eto amin'ny DYLAN TALKER V8.1.</p>
+<p class="muted">Raha mbola tsy voamarina ny fandoavanao dia fenoy aloha ny fangatahana fidirana.</p>
 </section>
-<footer>DYLAN TALKER V8 • Version de démarrage • Aza mizara mot de passe na code OTP amin'olona.</footer>
+
+<section id="paymentTab" class="panel hidden">
+<h2>Fidirana indray mandeha</h2>
+<div class="item">
+<h2>$5 USD</h2>
+<p>Fandoavana indray mandeha, fa tsy abonnement isam-bolana.</p>
+<p class="muted">Ny vola Ariary aloa dia tokony hifanaraka amin'ny toromarika omen'ny Admin.</p>
+</div>
+<label>Safidio ny opérateur</label>
+<select id="payProvider">
+<option value="Orange Money">Orange Money</option>
+<option value="Airtel Money">Airtel Money</option>
+<option value="MVola">MVola</option>
+</select>
+<label>Vola nalefa (Ar)</label>
+<input id="payAmount" type="number" min="1" placeholder="Ohatra: 25000">
+<label>Numéro nampiasaina</label>
+<input id="payPhone" type="tel" placeholder="03XX XX XXX">
+<label>Référence transaction</label>
+<input id="payReference" placeholder="Référence hita amin'ny reçu">
+<button id="paymentBtn">Handefa fangatahana</button>
+<div class="status">Tsy maintsy hamarinin'ny Admin ny reçu. Tsy manao transfert na vérification automatique ity prototype ity.</div>
+<div id="paymentHistory"></div>
+</section>
+
+<section id="profileTab" class="panel hidden">
+<h2>Profil-ko</h2>
+<label>Anarana aseho</label>
+<input id="displayName" maxlength="50" placeholder="Ny anaranao">
+<label>Momba ahy</label>
+<textarea id="bioText" maxlength="250" placeholder="Lazao fohy ny momba anao"></textarea>
+<button id="saveProfileBtn">Tehirizo ny profil</button>
+</section>
+
+<section id="tasksTab" class="panel hidden">
+<h2>Asa en ligne</h2>
+<p class="muted">Asa ara-dalàna: enquête, feedback, rédaction, quiz ary test d'application.</p>
+<div id="tasksList"></div>
+<div id="taskSubmission" class="hidden item">
+<h3>Fandefasana asa vita</h3>
+<input id="submissionTaskId" type="hidden">
+<textarea id="submissionText" placeholder="Soraty eto ny valin'ny asa na ny porofo"></textarea>
+<button id="submitTaskBtn">Alefa</button>
+</div>
+</section>
+
+<section id="walletTab" class="panel hidden">
+<h2>Wallet</h2>
+<h3>Solde: <span id="walletBalance">0 Ar</span></h3>
+<label>Karazana opération</label>
+<select id="walletAction">
+<option value="deposit">Dépôt</option>
+<option value="withdraw">Retrait</option>
+</select>
+<label>Montant (Ar)</label>
+<input id="walletAmount" type="number" min="100" placeholder="Ohatra: 5000">
+<label>Opérateur</label>
+<select id="walletProvider">
+<option>Orange Money</option>
+<option>Airtel Money</option>
+<option>MVola</option>
+</select>
+<label>Numéro téléphone</label>
+<input id="walletPhone" type="tel" placeholder="03XX XX XXX">
+<button id="walletRequestBtn">Handefa fangatahana</button>
+<div class="status">Fangatahana ihany ity. Tsy misy vola afindra ho azy.</div>
+<div id="walletHistory"></div>
+</section>
+
+<section id="adminTab" class="panel hidden">
+<h2>Dashboard Admin</h2>
+<p class="muted">Fanaraha-maso ny fangatahana sy ny asa.</p>
+<button id="refreshAdminBtn">Havaozy</button>
+<h3>Fangatahana fidirana</h3>
+<div id="adminPayments"></div>
+<h3>Fandefasana asa</h3>
+<div id="adminSubmissions"></div>
+<h3>Famoronana asa</h3>
+<label>Lohatenin'ny asa</label>
+<input id="newTaskTitle" placeholder="Ohatra: Mamaly enquête">
+<label>Toromarika</label>
+<textarea id="newTaskDescription" placeholder="Hazavao ny asa hatao"></textarea>
+<label>Valisoa (Ar)</label>
+<input id="newTaskReward" type="number" min="0" placeholder="500">
+<button id="createTaskBtn">Hamorona asa</button>
+<h3>Asa efa noforonina</h3>
+<div id="adminTasks"></div>
+</section>
+</section>
 </main>
+<footer>DYLAN TALKER V8.1 • Version de démarrage</footer>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, addDoc, query, orderBy, limit, getDocs, where, onSnapshot, updateDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBOHAw7Igd1QSaS8aYPeGeb0CCI5_4Ao_E",authDomain:"dylan-dc03d.firebaseapp.com",projectId:"dylan-dc03d",storageBucket:"dylan-dc03d.firebasestorage.app",messagingSenderId:"1077381444881",appId:"1:1077381444881:web:2df0d8712c12cf0d3308b0",measurementId:"G-7CN3YHV20H"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);let activeChat=null,stopPosts=null,stopChat=null;
-function message(id,text,error=false){const el=$(id);if(el){el.textContent=text;el.classList.toggle('error',error)}}
-function friendlyError(e){const m={'auth/email-already-in-use':'Efa misy kaonty mampiasa io email io.','auth/invalid-email':'Tsy mety ny endriky ny email.','auth/weak-password':'Ataovy 6 caractères farafahakeliny ny mot de passe.','auth/invalid-credential':'Diso ny email na mot de passe.','auth/unauthorized-domain':'Tsy mbola nahazo alalana amin’ny Firebase Auth ity domaine ity.','permission-denied':'Tsy ampy alalana ny Firestore Rules. Mila amboarina ny Rules.'};return m[e.code]||e.message||'Nisy olana. Jereo ny connexion Internet.'}
-async function saveUser(user,extra={}){const r=doc(db,'users',user.uid),s=await getDoc(r),old=s.exists()?s.data():{};const data={uid:user.uid,email:user.email||'',displayName:extra.displayName||user.displayName||old.displayName||'Mpampiasa vaovao',bio:extra.bio??old.bio??'',updatedAt:serverTimestamp()};if(!s.exists())data.createdAt=serverTimestamp();await setDoc(r,data,{merge:true});return data}
-$('registerBtn').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||!password)return message('authStatus','Fenoy ny email sy mot de passe.',true);try{message('authStatus','Mamorona kaonty...');let c=await createUserWithEmailAndPassword(auth,email,password);await saveUser(c.user);message('authStatus','Vita ny kaonty.')}catch(e){message('authStatus',friendlyError(e),true)}};
-$('loginBtn').onclick=async()=>{let email=$('email').value.trim(),password=$('password').value;if(!email||!password)return message('authStatus','Fenoy ny email sy mot de passe.',true);try{message('authStatus','Miditra...');await signInWithEmailAndPassword(auth,email,password)}catch(e){message('authStatus',friendlyError(e),true)}};
-$('googleBtn').onclick=async()=>{try{message('authStatus','Manokatra Google...');await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){message('authStatus',friendlyError(e),true)}};$('logoutBtn').onclick=()=>signOut(auth);
-$('saveProfileBtn').onclick=async()=>{let u=auth.currentUser,n=$('displayName').value.trim(),b=$('bioText').value.trim();if(!u||!n)return message('appStatus','Ampidiro aloha ny anaranao.',true);try{await updateProfile(u,{displayName:n});await saveUser(u,{displayName:n,bio:b});$('welcome').textContent='Tongasoa, '+n+'!';message('appStatus','Voatahiry ny profil.')}catch(e){message('appStatus',friendlyError(e),true)}};
-document.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));['profile','feed','work','wallet','messages','settings'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==btn.dataset.tab));if(btn.dataset.tab==='feed')loadPosts();if(btn.dataset.tab==='work')loadTasks();if(btn.dataset.tab==='wallet')loadWallet();});
-$('publishBtn').onclick=async()=>{let u=auth.currentUser,t=$('postText').value.trim();if(!u||!t)return message('appStatus','Soraty aloha ny publication.',true);try{await addDoc(collection(db,'posts'),{uid:u.uid,email:u.email||'',author:u.displayName||'Mpampiasa',text:t,likes:[],createdAt:serverTimestamp()});$('postText').value='';loadPosts();message('appStatus','Navoaka ny publication.')}catch(e){message('appStatus',friendlyError(e),true)}};
-async function loadPosts(){let box=$('postsList');try{let snap=await getDocs(query(collection(db,'posts'),orderBy('createdAt','desc'),limit(40)));box.innerHTML='';snap.forEach(d=>{let p=d.data(),el=document.createElement('article');el.className='post';let title=document.createElement('b');title.textContent=p.author||'Mpampiasa';let body=document.createElement('p');body.textContent=p.text||'';let info=document.createElement('small');info.className='muted';info.textContent=(p.likes||[]).length+' likes';let like=document.createElement('button');like.className='secondary';like.textContent=(p.likes||[]).includes(auth.currentUser.uid)?'Tsy like intsony':'Like';like.onclick=async()=>{try{await updateDoc(doc(db,'posts',d.id),{likes:(p.likes||[]).includes(auth.currentUser.uid)?arrayRemove(auth.currentUser.uid):arrayUnion(auth.currentUser.uid)});loadPosts()}catch(e){message('appStatus',friendlyError(e),true)}};let c=document.createElement('input');c.placeholder='Manorata commentaire...';let send=document.createElement('button');send.textContent='Commenter';send.className='secondary';send.onclick=async()=>{if(!c.value.trim())return;try{await addDoc(collection(db,'posts',d.id,'comments'),{uid:auth.currentUser.uid,author:auth.currentUser.displayName||auth.currentUser.email,text:c.value.trim(),createdAt:serverTimestamp()});c.value='';message('appStatus','Voaray ny commentaire.')}catch(e){message('appStatus',friendlyError(e),true)}};el.append(title,body,info,document.createElement('br'),like,c,send);box.append(el)});if(!snap.size)box.textContent='Mbola tsy misy publication.'}catch(e){box.textContent=friendlyError(e)}}
-$('createTaskBtn').onclick=async()=>{let title=$('taskTitle').value.trim(),url=$('taskUrl').value.trim(),type=$('taskType').value;if(!title||!url)return message('appStatus','Fenoy ny lohateny sy rohy.',true);try{await addDoc(collection(db,'tasks'),{title,url,type,owner:auth.currentUser.uid,status:'open',createdAt:serverTimestamp()});$('taskTitle').value='';$('taskUrl').value='';loadTasks();message('appStatus','Tâche nampidirina.')}catch(e){message('appStatus',friendlyError(e),true)}};
-async function loadTasks(){let box=$('tasksList');try{let s=await getDocs(query(collection(db,'tasks'),where('status','==','open'),limit(30)));box.innerHTML='';s.forEach(d=>{let t=d.data(),el=document.createElement('div');el.className='post';let h=document.createElement('b');h.textContent=t.title;let a=document.createElement('a');a.href=t.url;a.target='_blank';a.rel='noopener';a.textContent=' Sokafy ny rohy';let done=document.createElement('button');done.className='secondary';done.textContent='Vita / Alefa hohamarinina';done.onclick=async()=>{try{await addDoc(collection(db,'taskSubmissions'),{taskId:d.id,uid:auth.currentUser.uid,status:'pending',createdAt:serverTimestamp()});done.disabled=true;done.textContent='Nalefa hohamarinina'}catch(e){message('appStatus',friendlyError(e),true)}};el.append(h,document.createTextNode(' · '+(t.type||'tâche')+' '),a,document.createElement('br'),done);box.append(el)});if(!s.size)box.textContent='Mbola tsy misy tâche.'}catch(e){box.textContent=friendlyError(e)}}
-$('walletRequestBtn').onclick=async()=>{let amount=Number($('walletAmount').value),phone=$('walletPhone').value.trim();if(!amount||amount<100||!phone)return message('appStatus','Ampidiro ny montant sy numéro téléphone.',true);try{await addDoc(collection(db,'walletRequests'),{uid:auth.currentUser.uid,action:$('walletAction').value,provider:$('walletProvider').value,amount,phone,status:'pending',createdAt:serverTimestamp()});$('walletAmount').value='';$('walletPhone').value='';message('appStatus','Voaray ny fangatahana. Tsy mbola nisy transaction tena izy.');loadWallet()}catch(e){message('appStatus',friendlyError(e),true)}};
-async function loadWallet(){let box=$('walletHistory');try{let s=await getDocs(query(collection(db,'walletRequests'),where('uid','==',auth.currentUser.uid),limit(20)));box.innerHTML='<h3>Historique des demandes</h3>';s.forEach(d=>{let x=d.data(),p=document.createElement('p');p.className='muted';p.textContent=x.action+' · '+x.provider+' · '+x.amount+' Ar · '+x.status;box.append(p)})}catch(e){box.textContent=friendlyError(e)}}
-$('openChatBtn').onclick=async()=>{let email=$('chatEmail').value.trim();if(!email)return message('chatWith','Ampidiro email.',true);try{let s=await getDocs(query(collection(db,'users'),where('email','==',email),limit(1)));if(s.empty)return message('chatWith','Tsy hita io mpampiasa io.');let other=s.docs[0].id;if(other===auth.currentUser.uid)return message('chatWith','Tsy afaka miresaka amin’ny tenanao ianao.');activeChat=[auth.currentUser.uid,other].sort().join('_');$('chatWith').textContent='Resaka amin’ny '+email;if(stopChat)stopChat();stopChat=onSnapshot(query(collection(db,'chats',activeChat,'messages'),orderBy('createdAt','asc'),limit(100)),snap=>{let box=$('chatMessages');box.innerHTML='';snap.forEach(d=>{let x=d.data(),p=document.createElement('p');p.className='bubble'+(x.uid===auth.currentUser.uid?' mine':'');p.textContent=(x.uid===auth.currentUser.uid?'Ianao: ':'Namana: ')+x.text;box.append(p)});box.scrollTop=box.scrollHeight})}catch(e){message('chatWith',friendlyError(e),true)}};
-$('sendMessageBtn').onclick=async()=>{let t=$('chatText').value.trim();if(!activeChat||!t)return;try{await addDoc(collection(db,'chats',activeChat,'messages'),{uid:auth.currentUser.uid,text:t,createdAt:serverTimestamp()});$('chatText').value=''}catch(e){message('chatWith',friendlyError(e),true)}};
-$('saveSettingsBtn').onclick=async()=>{try{await setDoc(doc(db,'users',auth.currentUser.uid),{language:$('languageSelect').value,notifications:$('notifyToggle').checked},{merge:true});message('appStatus','Voatahiry ny paramètres.')}catch(e){message('appStatus',friendlyError(e),true)}};
-onAuthStateChanged(auth,async u=>{$('authPanel').classList.toggle('hidden',!!u);$('appPanel').classList.toggle('hidden',!u);if(!u){if(stopChat)stopChat();return}$('userEmail').textContent=u.email||'Google account';try{let d=await saveUser(u);$('welcome').textContent='Tongasoa, '+(d.displayName||'!');$('displayName').value=d.displayName||'';$('bioText').value=d.bio||'';$('languageSelect').value=d.language||'mg';$('notifyToggle').checked=!!d.notifications;message('appStatus','Tafiditra soa aman-tsara.')}catch(e){message('appStatus',friendlyError(e),true)}
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+getFirestore,doc,getDoc,setDoc,addDoc,collection,query,where,
+orderBy,limit,getDocs,serverTimestamp,updateDoc
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* FIREBASE CONFIGURATION */
+const firebaseConfig={
+apiKey:"AIzaSyBOHAw7Igd1QSaS8aYPeGeb0CCI_5_4Ao_E",
+authDomain:"dylan-dc03d.firebaseapp.com",
+projectId:"dylan-dc03d",
+storageBucket:"dylan-dc03d.firebasestorage.app",
+messagingSenderId:"1077381444881",
+appId:"1:1077381444881:web:2df0d8712c12cf0d3308b0",
+measurementId:"G-7CN3YHV20H"
+};
+
+const ADMIN_EMAIL="dylanmaevalaza@gmail.com";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let currentProfile=null;
+let isAdmin=false;
+let selectedTask=null;
+
+function message(id,text,error=false){
+$(id).textContent=text;
+$(id).classList.toggle("error",error);
+$(id).classList.toggle("success",!error);
+}
+function friendlyError(e){
+const errors={
+"auth/email-already-in-use":"Efa misy kaonty mampiasa io email io.",
+"auth/invalid-email":"Tsy mety ny email.",
+"auth/weak-password":"Tokony ho 6 caractères farafahakeliny ny mot de passe.",
+"auth/invalid-credential":"Email na mot de passe diso.",
+"auth/unauthorized-domain":"Tsy nahazo alalana amin'ny Firebase Auth ity domaine ity.",
+"permission-denied":"Tsy nahazo alalana ny Firestore Rules. Mila amboarina ny Rules."
+};
+return errors[e.code]||e.message||"Nisy olana. Jereo ny connexion Internet.";
+}
+async function saveUser(user){
+const ref=doc(db,"users",user.uid);
+const snap=await getDoc(ref);
+if(!snap.exists()){
+await setDoc(ref,{
+uid:user.uid,email:user.email||"",displayName:user.displayName||"",
+access:false,balance:0,createdAt:serverTimestamp()
 });
+}
+return (await getDoc(ref)).data();
+}
+async function loadProfile(){
+const snap=await getDoc(doc(db,"users",currentUser.uid));
+currentProfile=snap.data()||{};
+$("welcome").textContent="Tongasoa, "+(currentProfile.displayName||"!");
+$("userEmail").textContent=currentUser.email||"";
+$("displayName").value=currentProfile.displayName||"";
+$("bioText").value=currentProfile.bio||"";
+$("balance").textContent=(currentProfile.balance||0)+" Ar";
+$("walletBalance").textContent=(currentProfile.balance||0)+" Ar";
+$("accessStatus").textContent=isAdmin?"ADMIN":currentProfile.access?"Voamarina":"Mbola tsy voamarina";
+$("adminNav").classList.toggle("hidden",!isAdmin);
+}
+function showTab(name){
+document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+document.querySelectorAll("#appPanel section[id$='Tab']").forEach(s=>s.classList.add("hidden"));
+$(name+"Tab").classList.remove("hidden");
+if(name==="tasks")loadTasks();
+if(name==="payment")loadPaymentHistory();
+if(name==="wallet")loadWalletHistory();
+if(name==="admin"&&isAdmin)loadAdmin();
+}
+document.querySelectorAll("#navigation button").forEach(b=>{
+b.onclick=()=>{if(b.dataset.tab==="admin"&&!isAdmin)return;showTab(b.dataset.tab)};
+});
+
+$("registerBtn").onclick=async()=>{
+const email=$("email").value.trim(),password=$("password").value;
+if(!email||!password)return message("authStatus","Fenoy ny email sy mot de passe.",true);
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await saveUser(result.user);
+message("authStatus","Vita ny inscription!");
+}catch(e){message("authStatus",friendlyError(e),true)}
+};
+$("loginBtn").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+}catch(e){message("authStatus",friendlyError(e),true)}
+};
+$("googleBtn").onclick=async()=>{
+try{await signInWithPopup(auth,new GoogleAuthProvider())}
+catch(e){message("authStatus",friendlyError(e),true)}
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+currentUser=user;
+$("authPanel").classList.toggle("hidden",!!user);
+$("appPanel").classList.toggle("hidden",!user);
+if(!user)return;
+try{
+await saveUser(user);
+isAdmin=(user.email||"").toLowerCase()===ADMIN_EMAIL.toLowerCase();
+await loadProfile();
+showTab("home");
+message("appStatus","Tafiditra soa aman-tsara!");
+}catch(e){message("appStatus",friendlyError(e),true)}
+});
+
+$("saveProfileBtn").onclick=async()=>{
+try{
+await updateDoc(doc(db,"users",currentUser.uid),{
+displayName:$("displayName").value.trim(),
+bio:$("bioText").value.trim()
+});
+await loadProfile();
+message("appStatus","Voatahiry ny profil!");
+}catch(e){message("appStatus",friendlyError(e),true)}
+};
+
+/* PAYMENT REQUEST */
+$("paymentBtn").onclick=async()=>{
+const amount=Number($("payAmount").value);
+const phone=$("payPhone").value.trim();
+const reference=$("payReference").value.trim();
+if(!amount||!phone||!reference)return message("appStatus","Fenoy ny vola, numéro ary référence.",true);
+try{
+await addDoc(collection(db,"accessRequests"),{
+uid:currentUser.uid,email:currentUser.email,
+provider:$("payProvider").value,amount,phone,reference,
+status:"pending",createdAt:serverTimestamp()
+});
+message("appStatus","Voaray ny fangatahana. Miandry fanamarinana Admin.");
+$("payReference").value="";
+loadPaymentHistory();
+}catch(e){message("appStatus",friendlyError(e),true)}
+};
+async function loadPaymentHistory(){
+try{
+const q=query(collection(db,"accessRequests"),where("uid","==",currentUser.uid),limit(20));
+const snap=await getDocs(q);
+$("paymentHistory").innerHTML="<h3>Tantaran'ny fangatahana</h3>";
+snap.forEach(d=>{
+const x=d.data(),el=document.createElement("div");
+el.className="item";
+el.textContent=x.provider+" • "+x.amount+" Ar • "+x.status;
+$("paymentHistory").append(el);
+});
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+
+/* TASKS */
+async function loadTasks(){
+try{
+const q=query(collection(db,"tasks"),where("status","==","open"),limit(50));
+const snap=await getDocs(q);
+const box=$("tasksList");box.innerHTML="";
+if(snap.empty){box.textContent="Mbola tsy misy asa misokatra.";return}
+snap.forEach(d=>{
+const x=d.data(),el=document.createElement("div");
+el.className="item";
+const title=document.createElement("h3");title.textContent=x.title||"Asa";
+const desc=document.createElement("p");desc.textContent=x.description||"";
+const reward=document.createElement("p");reward.textContent="Valisoa: "+(x.reward||0)+" Ar";
+const btn=document.createElement("button");btn.textContent="Hanao ity asa ity";
+btn.onclick=()=>{
+if(!isAdmin&&!currentProfile.access)return message("appStatus","Mila voamarina aloha ny fidiranao.",true);
+selectedTask=d.id;$("submissionTaskId").value=d.id;
+$("taskSubmission").classList.remove("hidden");
+};
+el.append(title,desc,reward,btn);box.append(el);
+});
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+$("submitTaskBtn").onclick=async()=>{
+const text=$("submissionText").value.trim();
+if(!selectedTask||!text)return message("appStatus","Soraty aloha ny valin'ny asa.",true);
+try{
+await addDoc(collection(db,"taskSubmissions"),{
+taskId:selectedTask,uid:currentUser.uid,email:currentUser.email,
+text,status:"pending",createdAt:serverTimestamp()
+});
+$("submissionText").value="";
+$("taskSubmission").classList.add("hidden");
+message("appStatus","Voaray ny asa nalefanao. Miandry fanamarinana.");
+}catch(e){message("appStatus",friendlyError(e),true)}
+};
+
+/* WALLET REQUESTS */
+$("walletRequestBtn").onclick=async()=>{
+const amount=Number($("walletAmount").value);
+const phone=$("walletPhone").value.trim();
+if(!amount||amount<100||!phone)return message("appStatus","Jereo ny montant sy numéro.",true);
+try{
+await addDoc(collection(db,"walletRequests"),{
+uid:currentUser.uid,email:currentUser.email,
+action:$("walletAction").value,amount,
+provider:$("walletProvider").value,phone,
+status:"pending",createdAt:serverTimestamp()
+});
+message("appStatus","Voaray ny fangatahana. Miandry Admin.");
+$("walletAmount").value="";
+await loadWalletHistory();
+}catch(e){message("appStatus",friendlyError(e),true)}
+};
+async function loadWalletHistory(){
+try{
+const q=query(collection(db,"walletRequests"),where("uid","==",currentUser.uid),limit(30));
+const snap=await getDocs(q);$("walletHistory").innerHTML="<h3>Tantaran'ny Wallet</h3>";
+snap.forEach(d=>{
+const x=d.data(),el=document.createElement("div");el.className="item";
+el.textContent=x.action+" • "+x.amount+" Ar • "+x.provider+" • "+x.status;
+$("walletHistory").append(el);
+});
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+
+/* ADMIN */
+async function loadAdmin(){
+if(!isAdmin)return;
+try{
+const p=await getDocs(query(collection(db,"accessRequests"),where("status","==","pending"),limit(50)));
+$("adminPayments").innerHTML="";
+p.forEach(d=>{
+const x=d.data(),el=document.createElement("div");el.className="item";
+const info=document.createElement("p");
+info.textContent=x.email+" • "+x.provider+" • "+x.amount+" Ar • "+x.phone+" • Ref: "+x.reference;
+const btn=document.createElement("button");btn.textContent="Hamarina ny fidirana";
+btn.onclick=()=>approvePayment(d.id,x.uid);
+el.append(info,btn);$("adminPayments").append(el);
+});
+if(p.empty)$("adminPayments").textContent="Tsy misy fangatahana miandry.";
+
+const s=await getDocs(query(collection(db,"taskSubmissions"),where("status","==","pending"),limit(50)));
+$("adminSubmissions").innerHTML="";
+s.forEach(d=>{
+const x=d.data(),el=document.createElement("div");el.className="item";
+const info=document.createElement("p");info.textContent=x.email+" : "+x.text;
+const btn=document.createElement("button");btn.textContent="Ekena ny asa";
+btn.onclick=()=>approveSubmission(d.id,x.uid,x.taskId);
+el.append(info,btn);$("adminSubmissions").append(el);
+});
+if(s.empty)$("adminSubmissions").textContent="Tsy misy asa miandry.";
+
+const tasks=await getDocs(query(collection(db,"tasks"),limit(50)));
+$("adminTasks").innerHTML="";
+tasks.forEach(d=>{
+const el=document.createElement("div");el.className="item";
+el.textContent=(d.data().title||"Asa")+" • "+(d.data().reward||0)+" Ar";
+$("adminTasks").append(el);
+});
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+async function approvePayment(requestId,uid){
+if(!isAdmin)return;
+if(!confirm("Efa nohamarininao tamin'ny opérateur ve ny fandoavana?"))return;
+try{
+await updateDoc(doc(db,"accessRequests",requestId),{status:"approved",approvedAt:serverTimestamp()});
+await updateDoc(doc(db,"users",uid),{access:true});
+message("appStatus","Voamarina ny fidirana.");
+await loadAdmin();
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+async function approveSubmission(id,uid,taskId){
+if(!isAdmin)return;
+try{
+const task=await getDoc(doc(db,"tasks",taskId));
+const user=await getDoc(doc(db,"users",uid));
+const reward=Number(task.data()?.reward||0);
+await updateDoc(doc(db,"taskSubmissions",id),{status:"approved",approvedAt:serverTimestamp()});
+await updateDoc(doc(db,"users",uid),{balance:Number(user.data()?.balance||0)+reward});
+message("appStatus","Nekena ny asa ary nampidirina ny valisoa.");
+await loadAdmin();
+}catch(e){message("appStatus",friendlyError(e),true)}
+}
+$("refreshAdminBtn").onclick=loadAdmin;
+
+$("createTaskBtn").onclick=async()=>{
+if(!isAdmin)return;
+const title=$("newTaskTitle").value.trim();
+const description=$("newTaskDescription").value.trim();
+const reward=Number($("newTaskReward").value);
+if(!title||!description||reward<0)return message("appStatus","Fenoy ny antsipirihan'ny asa.",true);
+try{
+await addDoc(collection(db,"tasks"),{
+title,description,reward,status:"open",createdAt:serverTimestamp()
+});
+$("newTaskTitle").value="";
+$("newTaskDescription").value="";
+$("newTaskReward").value="";
+message("appStatus","Vita ny famoronana asa.");
+await loadAdmin();
+}catch(e){message("appStatus",friendlyError(e),true)}
+};
 </script>
 </body>
-</html>
+ </html>
+ 
